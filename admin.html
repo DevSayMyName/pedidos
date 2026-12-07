@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Tía · Panel de Admin (PDF y Limpieza)</title>
+  <link rel="icon" type="image/jpeg" href="https://menulatia.com/img/logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <div class="brand">
+      <img src="https://menulatia.com/img/logo.jpeg" alt="Logo La Tía" class="brand-logo" />
+      <div>
+        <h1>La Tía · Panel de Admin</h1>
+        <small>Consulta diaria, exportar PDF y eliminar pedidos en Firestore</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Caja</a>
+      <a class="nav-link" href="area.html?area=P">Pupusas (P)</a>
+      <a class="nav-link" href="area.html?area=M">Mexicana (M)</a>
+      <a class="nav-link" href="area.html?area=T">Típicos (T)</a>
+      <a class="nav-link" href="despacho.html">Despacho + Bebidas</a>
+      <a class="nav-link active" href="admin.html">Admin / PDF</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="orders-history report-box">
+      <div class="no-print report-toolbar">
+        <div class="date-filter">
+          <label for="admin-date">Fecha:</label>
+          <input type="date" id="admin-date" class="select-input compact-input" />
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-primary" type="button" id="admin-pdf-btn">Guardar / Imprimir PDF</button>
+          <button class="btn btn-ok" type="button" id="admin-wa-btn">WhatsApp (+503 7003-9897)</button>
+          <button class="btn btn-secondary" type="button" id="delete-day-btn">Borrar Pedidos de la Fecha</button>
+        </div>
+      </div>
+
+      <h2 id="admin-heading">Reporte y Gestión · La Tía</h2>
+      <p id="admin-summary" class="report-summary"></p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th># Orden</th>
+              <th>Hora</th>
+              <th>Detalle por Área (P / M / T / D)</th>
+              <th>Cobro</th>
+              <th>Total</th>
+              <th class="no-print">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

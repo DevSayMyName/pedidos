@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Tía · Área de Preparación</title>
+  <link rel="icon" type="image/jpeg" href="https://menulatia.com/img/logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body data-page="area">
+  <header class="topbar">
+    <div class="brand">
+      <img src="https://menulatia.com/img/logo.jpeg" alt="Logo La Tía" class="brand-logo" />
+      <div>
+        <h1 id="area-title">Área de Preparación</h1>
+        <small id="area-subtitle">Lista de pedidos en tiempo real por # de orden, fecha y hora</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">Caja</a>
+      <a class="nav-link" data-nav="P" href="area.html?area=P">Pupusas (P)</a>
+      <a class="nav-link" data-nav="M" href="area.html?area=M">Mexicana (M)</a>
+      <a class="nav-link" data-nav="T" href="area.html?area=T">Típicos (T)</a>
+      <a class="nav-link" href="despacho.html">Despacho + Bebidas</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="area-toolbar">
+      <span class="pill pill-pendiente" id="pending-count">0 pendientes</span>
+      <div class="filter-group">
+        <button class="btn btn-secondary btn-sm filter-status active" data-status="all" type="button">Todas</button>
+        <button class="btn btn-secondary btn-sm filter-status" data-status="pendiente" type="button">Pendientes</button>
+        <button class="btn btn-secondary btn-sm filter-status" data-status="listo" type="button">Listas</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="area-cards"></div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

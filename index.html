@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Tía · Caja y Toma de Orden</title>
+  <link rel="icon" type="image/jpeg" href="https://menulatia.com/img/logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body data-page="caja">
+  <header class="topbar">
+    <div class="brand">
+      <img src="https://menulatia.com/img/logo.jpeg" alt="Logo La Tía" class="brand-logo" />
+      <div>
+        <h1>La Tía · Caja y Órdenes</h1>
+        <small>Sincronizado con Firebase · P (Pupusas) · M (Mexicana) · T (Típicos) · Bebidas en Despacho</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link active" href="index.html">Caja</a>
+      <a class="nav-link" href="area.html?area=P">Pupusas (P)</a>
+      <a class="nav-link" href="area.html?area=M">Mexicana (M)</a>
+      <a class="nav-link" href="area.html?area=T">Típicos (T)</a>
+      <a class="nav-link" href="despacho.html">Despacho + Bebidas</a>
+      <a class="nav-link" href="admin.html">Admin / PDF</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="pos-grid">
+      <section>
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-chip active" data-filter="all" type="button">Todos</button>
+          <button class="filter-chip" data-filter="P" type="button">Pupusas (P)</button>
+          <button class="filter-chip" data-filter="M" type="button">Comida Mexicana (M)</button>
+          <button class="filter-chip" data-filter="T" type="button">Típicos (T)</button>
+          <button class="filter-chip" data-filter="D" type="button">Bebidas → Despacho</button>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </section>
+
+      <aside class="ticket-panel">
+        <h2>Orden Actual</h2>
+        <div class="ticket-items" id="ticket-items">
+          <div class="empty-state">Selecciona un platillo o bebida para sumar.</div>
+        </div>
+
+        <label for="payment-method" class="field-label">Método de cobro manual</label>
+        <select id="payment-method" class="select-input">
+          <option value="Efectivo">Efectivo</option>
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="Transferencia">Transferencia</option>
+        </select>
+
+        <label for="customer-note" class="field-label">Nota de la orden (opcional)</label>
+        <input id="customer-note" class="note-input" type="text" placeholder="Ej. Sin curtido, bien doradas, para llevar..." />
+
+        <div class="total-line">
+          <span>Total a cobrar:</span>
+          <span id="ticket-total">$0.00</span>
+        </div>
+
+        <div class="ticket-actions">
+          <button id="clear-btn" class="btn btn-secondary" type="button">Limpiar</button>
+          <button id="send-order-btn" class="btn btn-primary" type="button">Cobrar y Enviar Orden</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
