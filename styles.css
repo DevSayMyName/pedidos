@@ -51,6 +51,8 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  flex: 1 1 240px;
 }
 
 .brand-logo {
@@ -59,6 +61,7 @@ body {
   object-fit: cover;
   border-radius: 12px;
   border: 2px solid var(--ronron);
+  flex-shrink: 0;
 }
 
 .brand h1 {
@@ -578,6 +581,61 @@ th {
   font-weight: 700;
   z-index: 99;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Ajustes para móvil y tablet */
+@media (max-width: 768px) {
+  .page-wrap {
+    padding: 12px 12px 36px;
+  }
+
+  .topbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand h1 {
+    font-size: 1.08rem;
+  }
+
+  .brand small {
+    font-size: 0.78rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .nav-link {
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 0.86rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .order-card {
+    padding: 15px;
+  }
+
+  .order-num {
+    font-size: 1.28rem;
+  }
+
+  .item-list li {
+    font-size: 1.05rem;
+  }
 }
 
 @media print {

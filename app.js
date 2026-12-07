@@ -429,7 +429,12 @@ function initAreaPage() {
     el.classList.add("active");
   });
 
-  let statusFilter = "all";
+  // Por defecto muestra pendientes para que al marcar "Listo" salga de la vista activa
+  let statusFilter = "pendiente";
+  document.querySelectorAll(".filter-status").forEach((b) => {
+    b.classList.toggle("active", b.dataset.status === statusFilter);
+  });
+
   let orders = [];
 
   function renderCards() {
@@ -457,7 +462,10 @@ function initAreaPage() {
       .sort((a, b) => a.order.orderNumber - b.order.orderNumber);
 
     if (filtered.length === 0) {
-      container.innerHTML = `<div class="empty-state">No hay pedidos para el área ${areaCode} en este filtro.</div>`;
+      const emptyMsg = statusFilter === "pendiente"
+        ? `No hay pedidos pendientes en el área ${areaCode}.`
+        : `No hay pedidos para el área ${areaCode} en este filtro.`;
+      container.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
       return;
     }
 
@@ -493,9 +501,13 @@ function initAreaPage() {
   document.getElementById("area-cards")?.addEventListener("click", async (e) => {
     const btn = e.target.closest(".area-toggle");
     if (!btn) return;
+    const nextStatus = btn.dataset.status;
     await updateDoc(doc(db, "orders", btn.dataset.id), {
-      [`areaStatus.${areaCode}`]: btn.dataset.status
+      [`areaStatus.${areaCode}`]: nextStatus
     });
+    if (nextStatus === "listo") {
+      showToast(`Pedido marcado como listo en ${areaCode}. Ya visible en Despacho.`);
+    }
   });
 
   document.querySelectorAll(".filter-status").forEach((btn) => {
@@ -529,10 +541,20 @@ function initDespachoPage() {
 
     container.innerHTML = sorted.map((order) => {
       const isDispatched = order.dispatchStatus === "despachado";
-      const areaPills = (order.areasPresent || []).map((a) => {
+      const areas = order.areasPresent || [];
+      const readyCount = areas.filter((a) => (order.areaStatus && order.areaStatus[a]) === "listo").length;
+      const allAreasReady = areas.length > 0 && readyCount === areas.length;
+
+      const areaPills = areas.map((a) => {
         const st = (order.areaStatus && order.areaStatus[a]) || "pendiente";
         return `<span class="pill pill-${a.toLowerCase()}">${a}-${order.orderNumber}: ${st}</span>`;
       }).join(" ");
+
+      const readyBanner = !isDispatched && allAreasReady
+        ? `<div class="order-note" style="background:var(--ronron-soft);color:var(--ronron-dark);margin-top:10px;"><strong>¡Todas las áreas listas!</strong> Lista para entregar.</div>`
+        : !isDispatched && readyCount > 0
+          ? `<div class="order-note" style="margin-top:10px;"><strong>Avance:</strong> ${readyCount} de ${areas.length} áreas listas.</div>`
+          : "";
 
       return `
         <article class="order-card ${isDispatched ? "done" : ""}">
@@ -542,12 +564,15 @@ function initDespachoPage() {
                 <div class="order-num">Orden #${order.orderNumber}</div>
                 <div class="order-time">${escapeHtml(order.dateFormatted)} · ${escapeHtml(order.timeFormatted)}</div>
               </div>
-              <span class="pill pill-${isDispatched ? "despachado" : "pendiente"}">${isDispatched ? "despachado" : "en proceso"}</span>
+              <span class="pill pill-${isDispatched ? "despachado" : allAreasReady ? "listo" : "pendiente"}">
+                ${isDispatched ? "despachado" : allAreasReady ? "lista para entregar" : "en proceso"}
+              </span>
             </div>
 
             <div class="filter-group" style="margin-top:8px;">
               ${areaPills}
             </div>
+            ${readyBanner}
 
             <ul class="item-list">
               ${(order.items || []).map((it) => {
